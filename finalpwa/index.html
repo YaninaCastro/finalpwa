@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi primera práctica Vue 3</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app">
+        <p>Nombre: {{nombre}}</p>
+        <p>Edad: {{edad}}</p>
+         <p>Ciudad: {{ciudad}}</p>
+        <p>Hola, mi nombre es {{nombre}}, tengo {{edad}} años y vivo en {{ciudad}}.</p>
+<script
+    >
+        const {createApp} = Vue;
+        const app = createApp({     //diferencia 2 y 3: En Vue 2, new Vue() creaba una instancia de Vue.
+            data(){                 //En Vue 3, Vue.createApp() crea una aplicación Vue.Luego, mount('#app') conecta esa aplicación con el elemento HTML indicado.
+                return  {
+                nombre: "Roberto García Gomez",
+                edad:20,
+                ciudad: "Buenos Aires",
+                }
+
+        }
+        
+
+  })
+app.mount('#app')
+
+</script>
+
+</body>
+</html>
