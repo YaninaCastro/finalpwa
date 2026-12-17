@@ -13,6 +13,14 @@
         <p>Edad: {{edad}}</p>
          <p>Ciudad: {{ciudad}}</p>
         <p>Hola, mi nombre es {{nombre}}, tengo {{edad}} años y vivo en {{ciudad}}.</p>
+
+        <button @click="contador++">+</button>
+        <p>Contador: {{contador}}</p>
+        <button @click="contador--">-</button><br><br>
+
+
+
+
 <script
     >
         const {createApp} = Vue;
@@ -22,6 +30,7 @@
                 nombre: "Roberto García Gomez",
                 edad:20,
                 ciudad: "Buenos Aires",
+                contador:0,
                 }
 
         }
