@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi primera práctica Vue 3</title>
+    <title>Final PWA</title>
     <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script> 
 </head>
 <body>
     <div id="app">
@@ -14,9 +15,11 @@
          <p>Ciudad: {{ciudad}}</p>
         <p>Hola, mi nombre es {{nombre}}, tengo {{edad}} años y vivo en {{ciudad}}.</p>
 
+
         <button @click="contador++">+</button>
         <p>Contador: {{contador}}</p>
         <button @click="contador--">-</button><br><br>
+
 
         <input type="text" v-model="nuevaTarea"><br><br>
         <button @click="agregarTarea">Añadir tarea</button>
@@ -29,64 +32,141 @@
         
         <span>Total de tareas: {{totalTareas}}</span><br>
         <span>Tareas pendientes: {{tareasPendientes}}</span>
+
+
+        <h3>Post ej5</h3>
+
+        <p v-if="post">
+            ID: {{ post.id }} <br>
+            Título: {{ post.title }}
+        </p>
+
+        <h3>Comentarios</h3>
+
+        <ul>
+            <li v-for="comentario in comentarios">
+                Nombre: {{ comentario.name }} <br>
+                Email: {{ comentario.email }}
+            </li>
+        </ul>
+
+
    
 
-
-<script
+ <script
     >
         const {createApp} = Vue;
-        const app = createApp({     //diferencia 2 y 3: En Vue 2, new Vue() creaba una instancia de Vue.
-            data(){                 //En Vue 3, Vue.createApp() crea una aplicación Vue.Luego, mount('#app') conecta esa aplicación con el elemento HTML indicado.
+        const app = createApp({    
+            data(){                
                 return  {
-                nombre: "Roberto García Gomez",
+                nombre: "Roberto Goméz",
                 edad:20,
                 ciudad: "Buenos Aires",
                 contador:0,
-                nuevaTarea: '',
+                nuevaTarea: ('') ,
                 tareas: [{ id:1, texto: 'Aprender Vue', completada: false },
                     { id:2, texto: 'Aprobar finales', completada: false },
                     { id:3, texto: 'Aprender más de Django', completada: false }
                 ],
+
+                //ejercicio 5
+                post: null,
+                comentarios: [],
+
                 }
 
-        },
-
-        methods: {
-        agregarTarea(){
-            tareaNueva= {
-                'id': this.tareas.length +1,
-                'texto':this.nuevaTarea,
-                'completada': false
-                }
-            this.tareas.push(tareaNueva)
-            this.nuevaTarea=""
             },
-        },
 
-        computed: {
-        tareasPendientes(){
-            total=0
-            for (this.tarea of this.tareas){
-                if (this.tarea.completada===false)
-                    total +=1
+            mounted: function() {
+
+            this.mostrarPost();
+            this.mostrarComments();
+            },
+
+            methods: {
+            agregarTarea(){
+                tareaNueva= {
+                    'id': this.tareas.length +1,
+                    'texto':this.nuevaTarea,
+                    'completada': false
+                    }
+                this.tareas.push(tareaNueva)
+                this.nuevaTarea=""
+                },
+
+            sumarEvento(evento){
+                evento.id=this.listaeventos.length+1
+                this.listaeventos.push(evento)
+                },
+
+            
+
+            //ejercicio 5 axios
+
+            obtenerPost(postId) {
+
+                return axios.get('https://jsonplaceholder.typicode.com/posts/' + postId)
+                .then((response) => response.data)
+                .catch(error => {
+                console.error(error);
+                });
+            },
+
+            obtenerComments(postId) {
+
+                return axios.get('https://jsonplaceholder.typicode.com/posts/' + postId + '/comments')
+                .then((response) => response.data)               
+                .catch(error => {
+                console.error(error);
+                });
+            },
+
+
+            mostrarPost() {
+
+                this.obtenerPost(1)
+                    .then((post)=> {
+                      this.post = post;
+                    });
+            },
+
+
+            mostrarComments() {
+
+                this.obtenerComments(1)
+                .then((comentarios) =>{
+                 this.comentarios = comentarios;
+
+                });
+            },
+            },
+
+
+
+            computed: {
+                tareasPendientes(){
+                    total=0
+                    for (this.tarea of this.tareas){
+                        if (this.tarea.completada===false)
+                            total +=1
+                        }
+                    return total;
+                },
+                totalTareas(){
+                    total=0
+                    for (this.tarea of this.tareas){
+                            total +=1
+                        }
+                    return total;
                 }
-            return total;
-        },
-        totalTareas(){
-            total=0
-            for (this.tarea of this.tareas){
-                    total +=1
-                }
-            return total;
-        }
 
-    }
+            }
 
-})
 
-app.mount('#app')
+    })
 
-</script>
+        app.mount('#app')
+    </script>
 
 </body>
 </html>
